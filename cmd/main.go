@@ -38,7 +38,7 @@ func run(args []string) error {
 
 	scheme, err := registerTypes()
 	if err != nil {
-		return fmt.Errorf("Could not register Kubernetes API types: %w", err)
+		return fmt.Errorf("Could not register API types with the runtime scheme: %w", err)
 	}
 
 	cacheOptions := configureCache(cfg.Namespace)
