@@ -5,7 +5,7 @@ FROM --platform=$BUILDPLATFORM golang:1.26.4-alpine3.22 AS builder
 ARG TARGETOS
 ARG TARGETARCH
 
-WORKDIR /workspace
+WORKDIR /src
 
 COPY go.mod go.sum ./
 RUN go mod download
@@ -22,7 +22,7 @@ FROM gcr.io/distroless/static-debian12@sha256:afa5c872c891853ca7fcf1f12c3edb23f7
 
 WORKDIR /
 
-COPY --from=builder /workspace/manager /manager
+COPY --from=builder /src/manager /manager
 
 USER 65532:65532
 
